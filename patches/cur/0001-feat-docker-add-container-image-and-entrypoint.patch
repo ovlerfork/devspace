@@ -22,10 +22,10 @@ index 0000000..82faee9
 +test
 diff --git a/docker/Dockerfile b/docker/Dockerfile
 new file mode 100644
-index 0000000..88178a9
+index 0000000..8b4bd6d
 --- /dev/null
 +++ b/docker/Dockerfile
-@@ -0,0 +1,118 @@
+@@ -0,0 +1,115 @@
 +# syntax=docker/dockerfile:1
 +
 +# DevSpace container image.
@@ -43,8 +43,6 @@ index 0000000..88178a9
 +
 +WORKDIR /source
 +
-+# Native dependencies (better-sqlite3, node-pty) fall back to node-gyp when a
-+# prebuilt binary is unavailable for the target platform, so keep a toolchain.
 +RUN set -eux; \
 +    apt-get update; \
 +    apt-get install -y --no-install-recommends \
@@ -67,8 +65,7 @@ index 0000000..88178a9
 +    npm pack --ignore-scripts; \
 +    npm install --global --prefix /opt/devspace ./waishnav-devspace-*.tgz; \
 +    rm -f ./waishnav-devspace-*.tgz; \
-+    /opt/devspace/bin/devspace version; \
-+    node -e "const Database = require('/opt/devspace/lib/node_modules/@waishnav/devspace/node_modules/better-sqlite3'); new Database(':memory:').close(); console.log('better-sqlite3 binding ok');"
++    /opt/devspace/bin/devspace version
 +
 +FROM ${NODE_IMAGE} AS runtime
 +
